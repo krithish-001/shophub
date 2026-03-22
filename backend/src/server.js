@@ -27,7 +27,7 @@ const startServer = async () => {
     await connectDB();
     logger.info('✅ MongoDB connected successfully');
 
-    server.listen(PORT, () => {
+    server.listen(PORT, '0.0.0.0', () => {
       logger.info(`🚀 Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
       logger.info(`📖 API Docs: http://localhost:${PORT}/api-docs`);
     });
