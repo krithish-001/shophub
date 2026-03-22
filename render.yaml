@@ -13,7 +13,7 @@ services:
       - key: PORT
         value: 5000
       - key: MONGO_URI
-        sync: false # Set this in Render Dashboard (use MongoDB Atlas URL)
+        sync: false # Set in Render Dashboard
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRE
@@ -24,27 +24,25 @@ services:
           name: shophub-redis
           property: connectionString
       - key: CLIENT_URL
-        sync: false # Set this to your Frontend URL after deployment
+        sync: false # Set after deployment
 
-  # ─── Frontend Static Site ──────────────────────────────────────────────────
+  # ─── Frontend (Served as Web Service for maximum compatibility) ────────────
   - type: web
     name: shophub-frontend
-    env: static
+    env: node
     plan: free
     rootDirectory: frontend
     buildCommand: npm install && npm run build
-    staticPublishDir: build
+    startCommand: npx serve -s build -l 3000
     envVars:
       - key: REACT_APP_API_URL
-        sync: false # Set this to your Backend URL/api/v1
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+        sync: false # Set to your backend URL
+      - key: PORT
+        value: 3000
 
   # ─── Redis (Internal) ──────────────────────────────────────────────────────
   - type: redis
     name: shophub-redis
-    region: singapore # Adjust if needed
+    region: singapore
     plan: free
-    ipAllowList: [] # Internal only
+    ipAllowList: []
