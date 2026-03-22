@@ -2,8 +2,8 @@ services:
   # ─── Backend API ───────────────────────────────────────────────────────────
   - type: web
     name: shophub-backend
-    runtime: node
-    repo: https://github.com/krithish-001/shophub # Replace with your repo if different
+    env: node
+    plan: free
     rootDirectory: backend
     buildCommand: npm install
     startCommand: npm start
@@ -13,7 +13,7 @@ services:
       - key: PORT
         value: 5000
       - key: MONGO_URI
-        sync: false # Set this in Render Dashboard (use MongoDB Atlas)
+        sync: false # Set this in Render Dashboard (use MongoDB Atlas URL)
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRE
@@ -27,16 +27,16 @@ services:
         sync: false # Set this to your Frontend URL after deployment
 
   # ─── Frontend Static Site ──────────────────────────────────────────────────
-  - type: static
+  - type: web
     name: shophub-frontend
-    runtime: web
-    repo: https://github.com/krithish-001/shophub
+    env: static
+    plan: free
     rootDirectory: frontend
     buildCommand: npm install && npm run build
     staticPublishDir: build
     envVars:
       - key: REACT_APP_API_URL
-        sync: false # Set this to https://shophub-backend.onrender.com/api/v1
+        sync: false # Set this to your Backend URL/api/v1
     routes:
       - type: rewrite
         source: /*
@@ -45,6 +45,6 @@ services:
   # ─── Redis (Internal) ──────────────────────────────────────────────────────
   - type: redis
     name: shophub-redis
-    region: singapore # Adjust based on your preference
-    plan: free # Use free tier for development
+    region: singapore # Adjust if needed
+    plan: free
     ipAllowList: [] # Internal only
